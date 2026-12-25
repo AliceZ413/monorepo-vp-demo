@@ -1,0 +1,23 @@
+{
+  "name": "repo",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "ready": "vp check && vp run -r test && vp run -r build",
+    "dev": "vp run --parallel --filter api --filter web dev",
+    "build": "vp run -r build",
+    "db:generate": "vp run @repo/db#generate",
+    "db:migrate": "vp run @repo/db#migrate",
+    "release": "vpx ./scripts/release.ts",
+    "start": "pm2 start release/ecosystem.config.cjs",
+    "prepare": "vp config"
+  },
+  "devDependencies": {
+    "@cloudflare/oxlint-config": "^0.3.0",
+    "vite-plus": "catalog:"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}
