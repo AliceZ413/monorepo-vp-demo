@@ -8,7 +8,8 @@ export default defineConfig({
     },
     exports: false,
     deps: {
-      alwaysBundle: [/^drizzle-orm(\/|$)/, /^mysql2(\/|$)/],
+      alwaysBundle: [/^@repo\//],
+      neverBundle: true,
       onlyBundle: false,
     },
   },

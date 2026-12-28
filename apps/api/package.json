@@ -21,5 +21,23 @@
     "@types/node": "catalog:",
     "typescript": "catalog:",
     "vite-plus": "catalog:"
+  },
+  "release": {
+    "type": "node",
+    "dist": "dist",
+    "copy": {
+      "../../packages/db/drizzle": "drizzle"
+    },
+    "pm2": {
+      "name": "api",
+      "script": "index.mjs",
+      "requiredEnv": [
+        "DATABASE_URL",
+        "CORS_ORIGINS"
+      ],
+      "env": {
+        "PORT": "3000"
+      }
+    }
   }
 }

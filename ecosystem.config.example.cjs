@@ -6,33 +6,43 @@ function requiredEnv(name) {
   return value;
 }
 
+// The release script fills in the configuration declared by each application.
+const definitions = /* RELEASE_APPS */ [];
+
 module.exports = {
-  apps: [
-    {
-      name: "small-fantasy-api",
-      cwd: __dirname,
-      script: "./api/index.mjs",
+  apps: definitions.map((config) => {
+    const dir = `${__dirname}/${config.dir}`;
+    const env = { NODE_ENV: "production" };
+    for (const [name, value] of Object.entries(config.env || {})) {
+      env[name] = process.env[name] || value;
+    }
+    for (const name of config.requiredEnv || []) {
+      env[name] = requiredEnv(name);
+    }
+
+    if (config.type === "static") {
+      return {
+        name: config.name,
+        cwd: dir,
+        script: "serve",
+        env: {
+          ...env,
+          PM2_SERVE_PATH: dir,
+          PM2_SERVE_PORT: config.port || 4173,
+          PM2_SERVE_SPA: String(config.spa !== false),
+          PM2_SERVE_HOMEPAGE: "/index.html",
+        },
+      };
+    }
+
+    return {
+      name: config.name,
+      cwd: dir,
+      script: `${dir}/${config.script || "index.mjs"}`,
       interpreter: "node",
       instances: 1,
       exec_mode: "fork",
-      env: {
-        NODE_ENV: "production",
-        PORT: process.env.PORT || "3000",
-        DATABASE_URL: requiredEnv("DATABASE_URL"),
-        CORS_ORIGINS: requiredEnv("CORS_ORIGINS"),
-      },
-    },
-    {
-      name: "small-fantasy-web",
-      cwd: __dirname,
-      script: "serve",
-      env: {
-        NODE_ENV: "production",
-        PM2_SERVE_PATH: "./web",
-        PM2_SERVE_PORT: 4173,
-        PM2_SERVE_SPA: "true",
-        PM2_SERVE_HOMEPAGE: "/index.html",
-      },
-    },
-  ],
+      env,
+    };
+  }),
 };

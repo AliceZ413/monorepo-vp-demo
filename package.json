@@ -9,7 +9,7 @@
     "build": "vp run -r build",
     "db:generate": "vp run @repo/db#generate",
     "db:migrate": "vp run @repo/db#migrate",
-    "release": "vpx ./scripts/release.ts",
+    "db:push": "vp run @repo/db#push",
     "start": "pm2 start release/ecosystem.config.cjs",
     "prepare": "vp config"
   },

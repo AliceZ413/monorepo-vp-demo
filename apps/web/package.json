@@ -18,5 +18,17 @@
     "typescript": "catalog:",
     "vite": "catalog:",
     "vite-plus": "catalog:"
+  },
+  "release": {
+    "type": "static",
+    "dist": "dist",
+    "requiredEnv": [
+      "VITE_API_BASE_URL"
+    ],
+    "pm2": {
+      "name": "web",
+      "port": 4173,
+      "spa": true
+    }
   }
 }

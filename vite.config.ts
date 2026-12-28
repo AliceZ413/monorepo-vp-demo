@@ -13,7 +13,7 @@ export default defineConfig({
     options: { typeCheck: true },
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
     rules: {
-      "no-console": ["error", { allow: ["error"] }],
+      "no-console": "off",
       "react/jsx-no-target-blank": "off",
       "typescript/no-non-null-assertion": "off",
       "vite-plus/prefer-vite-plus-imports": "error",
@@ -25,5 +25,11 @@ export default defineConfig({
   },
   run: {
     cache: true,
+    tasks: {
+      release: {
+        command: "vpx ./scripts/release.ts",
+        cache: false,
+      },
+    },
   },
 });
