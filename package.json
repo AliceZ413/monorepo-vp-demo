@@ -15,6 +15,8 @@
   },
   "devDependencies": {
     "@cloudflare/oxlint-config": "^0.3.0",
+    "shipit-cli": "catalog:",
+    "shipit-deploy": "catalog:",
     "vite-plus": "catalog:"
   },
   "engines": {
