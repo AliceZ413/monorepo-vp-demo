@@ -39,7 +39,7 @@ module.exports = {
       name: config.name,
       cwd: dir,
       script: `${dir}/${config.script || "index.mjs"}`,
-      interpreter: "node",
+      interpreter: process.env.APP_NODE_BINARY || "node",
       instances: 1,
       exec_mode: "fork",
       env,

@@ -263,6 +263,8 @@ pm2 start ecosystem.config.cjs
 pm2 save
 ```
 
+使用 Shipit 发布时，`vpx shipit production release` 会在切换 `current` 后通过 SSH 执行 PM2 的 `startOrRestart`。远端需要在 Bash 登录环境中配置 fnm，并将已安装 PM2 的 Node.js 版本设为 fnm 的 `default`；该 Node.js 版本需满足项目要求（>=22.18.0）。
+
 ### 更新单个应用
 
 上传静态应用：
